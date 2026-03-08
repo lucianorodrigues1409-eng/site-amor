@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Uma coisa importante...</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial;
+background: linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+padding:40px;
+overflow:hidden;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+}
+
+img{
+width:260px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+button{
+margin-top:30px;
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+background:white;
+color:#ff4d79;
+cursor:pointer;
+}
+
+#mensagem{
+display:none;
+margin-top:30px;
+font-size:18px;
+}
+
+#contador{
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+color:white;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px)}
+100%{transform:translateY(110vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Oi amor ❤️</h1>
+
+<p>Antes de continuar... preciso que você saiba uma coisa importante.</p>
+
+<img src="foto.jpg">
+
+<br>
+
+<button onclick="mostrar()">Clique aqui com cuidado</button>
+
+<div id="mensagem">
+
+<p>Primeiro eu preciso confessar algo...</p>
+
+<p>Você é meio doida 😅</p>
+
+<p>Mas calma...</p>
+
+<p>Eu também sou.</p>
+
+<p>E talvez seja por isso que a gente funciona.</p>
+
+<h2>Entre bilhões de pessoas...</h2>
+
+<h2>eu escolheria você de novo.</h2>
+
+<p>Obrigado por tornar minha vida mais leve.</p>
+
+<p>Mais engraçada.</p>
+
+<p>E muito mais bonita.</p>
+
+<h2>Eu te amo ❤️</h2>
+
+<div id="contador"></div>
+
+</div>
+
+</div>
+
+<audio autoplay loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function mostrar(){
+document.getElementById("mensagem").style.display="block";
+}
+
+function contador(){
+var inicio = new Date("2024-01-01");
+
+var agora = new Date();
+
+var diff = agora - inicio;
+
+var dias = Math.floor(diff / (1000*60*60*24));
+
+document.getElementById("contador").innerHTML =
+"Estamos juntos há " + dias + " dias ❤️";
+}
+
+setInterval(contador,1000);
+
+function coracoes(){
+
+var heart = document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},5000);
+
+}
+
+setInterval(coracoes,300);
+
+</script>
+
+</body>
+</html>
